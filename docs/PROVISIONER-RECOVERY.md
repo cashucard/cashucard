@@ -240,7 +240,7 @@ a keyless `installed` journal is invalid.
 
 ### Retry an interrupted install on a verified blank card
 
-Setup 17 can continue an original, still-active attempt saved by Setup 16 or 17. On the original phone, sign in to the same service and operator account, open the saved batch, and select **Check card and retry**. Hold the same card against the phone until the result appears. **Check saved work** still performs only service reconciliation. Choosing **Save stop and continue** makes the stop final.
+Setup 17 and 18 can continue an original, still-active attempt saved by Setup 16, 17 or 18. On the original phone, sign in to the same service and operator account, open the saved batch, and select **Check card and retry**. Hold the same card against the phone until the result appears. **Check saved work** still performs only service reconciliation. Choosing **Save stop and continue** makes the stop final.
 
 The retry is for a supported J3R180 originally inspected as blank. The phone checks the bound chip and the service receipt, verifies the factory manager key, and reads the protected inventory. The inventory must contain zero applications and exactly a supported factory package profile. A residual package, unexpected application, different card or inconclusive response keeps the install stopped. The retry never deletes packages. The app records the verified retry before installing on the same batch and ordinal. After another interruption, ordinary recovery may adopt a fully verified installation; a second fresh load is blocked.
 

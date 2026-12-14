@@ -192,7 +192,7 @@ cancellation during key prefetch prevents NFC from opening later.
 `src/releaseGates.ts` enables installation for internal testing only when the
 build's card load file (`CASHU_LOAD_FILE.sha256`) is on its list of load files a
 chip has installed and the operator approved (`LOAD_FILE_VALIDATED`, fixed when the app is
-built), and only when a card maker's own name and tag address are set (below). The tracked 3.2 load file (44,881 bytes, sha256 `c525db93…`, D244 to D259), released as `firmware-v3.2.0`, is on it since the owner's approval of 2026-12-14 (D260): it passed the chip run on three cards on 2026-11-26 (`docs/reports/HARDWARE_TEST_REPORT_2026-11-26_3.2-final.md`). The 3.1 load file (42,741 bytes, sha256 `b2afa9a8…`, D236), released
+built), and only when a card maker's own name and tag address are set (below). The tracked 3.2 load file (44,881 bytes, sha256 `c525db93…`, D244 to D259), released as `firmware-v3.2.0`, is on it since the owner's approval of 2026-12-14 (D260): it passed the chip run on three cards on 2026-11-26 (`docs/reports/HARDWARE_TEST_REPORT_2026-11-26_3.2-final.md`). Setup build 18 is the first build number that carries it. The 3.1 load file (42,741 bytes, sha256 `b2afa9a8…`, D236), released
 as `firmware-v3.1.0`, is on it since the owner's approval of 2026-11-24 for Setup build 16
 (ENG-870). The evidence is the desktop tools' runs of 2026-11-23: that exact file (by sha256)
 was installed and paid from at a test mint on card 58206920, with GlobalPlatformPro,
