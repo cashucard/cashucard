@@ -81,8 +81,9 @@ owner shorter, [D231](../docs/DECISIONS.md#d231) and [D232](../docs/DECISIONS.md
 `03 00` is 3.0, whose waits are longer, and which a reader reads the same way). The
 major is the line a reader holds to ([D205](../docs/DECISIONS.md#d205)): a reader
 takes every minor of a major it was built for and refuses any other major here,
-before it sends a command that moves money, and a minor never changes what a
-reader of an earlier minor of its major sends or is answered. `02 xx` is the wire
+before it sends a command that moves money, and a minor changes what a reader of an earlier
+minor of its major sends or is answered only where this file says so (for 3.2:
+[What a 3.1 reader meets on a 3.2 card](#what-a-31-reader-meets-on-a-32-card)). `02 xx` is the wire
 before this one, which a reader built for it took as one protocol: `02 00` is the
 v2.0.0 release, whose rollover rules D26 replaced, `02 01` is 2.1, which has no
 `GET_OUTBOX` (it answers `6D00`), and `02 02` is 2.2, whose change a reader
@@ -1399,8 +1400,8 @@ In order: `6A97` with no PIN set; `6A86` without P2 bit 1, before anything is re
 not owed; `6A94` for one whose piece is on the card already (the opening is let
 go); `6A84` with no slot free; `6700` for any length but 194; `6A9F` where the
 opening's key has not been shown to be one of its keyset's keys; `6A80` for a K
-not in the `04` form or not the bound key, a point not on the curve, or a proof
-that does not hold.
+not in the `04` form or not the bound key, a point not on the curve, an s at or over n (since
+3.2, before any arithmetic; no mint sends one), or a proof that does not hold.
 
 The card cannot tell by itself that K is the mint's key. An opening bound to a key
 that is not the mint's stays owed; the holder binds it to the mint's key
@@ -3393,9 +3394,34 @@ blinding factors, before its first `SIGN`).
     - a loader gives up its own copy of a piece only after its own check of that piece (its DLEQ proof, and its C a point
       of the curve), never on the card's `9000`: a piece stored with a mangled C is lost at the mint when it is spent. A
       loader that wants the card to hold C to the curve sends the 65-byte form (`LOAD_PROOF` P2 bit 3) where the card
-      takes it; a loader may time both forms on a card and use the quicker.
+      takes it; a loader may time both forms on a card and use the quicker;
+    - a loader checks each piece before it loads it: the mint's DLEQ proof under the mint's key, and C a point of the
+      curve. It loads no piece that fails either;
+    - a till, or any reader that takes a payment from a card, rejects a piece whose C is no point of the curve: it never
+      counts that piece as paid and never sends it to a mint with other pieces.
 
     NUT-CCP's list does not carry this item yet; it takes it when it is next updated.
+11. **A hand-over's error does not mean nothing was written** (3.2, [D244](../docs/DECISIONS.md#d244),
+    [SET_OWNER](#set_owner-0x43)). A hand-over is two transactions, and one that answers `6A96` or `6A80`, or no answer
+    at all, may have left the card with a new c. After any hand-over that did not answer `9000`, a reader reads the card's
+    c again (`GET_CARD` P1 = `03`) and checks the card's group keys (`GROUP_KEYS`) against it before it locks new money
+    to the card.
+
+---
+
+## What a 3.1 reader meets on a 3.2 card
+
+A 3.2 card answers the commands of 3.1, but not always as 3.1 did. A reader written to 3.1 meets these:
+
+| Where | A 3.1 reader expects | A 3.2 card does | So |
+|---|---|---|---|
+| `SELECT` | `03 01` | `03 02` | the project's 3.1 tools refuse the card: Cashu Card Setup build 17 and earlier, the released cardkit 0.5.0 (`cardkit-v0.5.0`), whose card versions stop at 3.1, and the 3.1 `cardctl selftest`. Use the tools of this tree |
+| `SET_OWNER`, a hand-over | `6A96` or `6A80`: nothing written | the first of two transactions may have committed: a new c, the history and spent places gone, a new PIN owed | the error no longer means nothing written; the reader re-reads c and checks the group keys before it locks new money to the card ([Reader requirements](#reader-requirements-what-the-cards-answers-do-not-prove), item 11) |
+| `LOAD_PROOF`, 33-byte form | `9000` only for a C that is a point | `9000` for any C of its form ([D255](../docs/DECISIONS.md#d255)) | the reader checks the mint's proof and that C is a point itself (item 10) |
+| `cardctl dump` of 3.1 | every stored C a point | a piece stored with a C that is no point | the 3.1 dump refuses to write the card file; the dump of this tree leaves that piece out and writes the rest |
+| The PIN's wait | at most 17,410 askings | up to 23,553 after 15 or more wrong tries ([D258](../docs/DECISIONS.md#d258)) | a 3.1 reader stops asking before the wait is served |
+| `GET_INFO` P1 = 4 byte 56 | bits 0 and 1 | bit 2 too, the field over p ([D244](../docs/DECISIONS.md#d244)) | a 3.1 reader does not read it |
+| `LOAD_CHANGE` | s not checked against n | `6A80` for an s at or over n | no mint sends one |
 
 ---
 
