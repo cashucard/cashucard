@@ -12,9 +12,9 @@ test("the outbox-spike runners require the reviewed cardkit 0.2.0 and refuse any
   assert.match(compact, /require\("\.\.\/cardkit\/package\.json"\)\.version !== "0\.2\.0"\)\n\s+throw Error\("reviewed cardkit required"\)/);
   assert.doesNotMatch(compact, /dependencies\.sdk\s*&&/, "no injected SDK skips the check");
   assert.match(probe, /require\("\.\.\/cardkit\/package\.json"\)\.version !== "0\.2\.0"\n\s+\) \{\n\s+throw new Error\("resource probe requires reviewed cardkit 0\.2\.0"\)/);
-  for (const source of [compact, probe]) assert.doesNotMatch(source, /cardkit[^\n]*0\.[345]\.0/);
+  for (const source of [compact, probe]) assert.doesNotMatch(source, /cardkit[^\n]*0\.[3456]\.0/);
   assert.match(readFileSync(join(__dirname, "README.md"), "utf8"), /Build cardkit 0\.2\.0's public package before execution/);
   const cardkit = JSON.parse(readFileSync(join(__dirname, "..", "cardkit", "package.json"), "utf8")).version;
-  assert.equal(cardkit, "0.5.0", "cardkit has moved on, so the runners refuse it until their review");
+  assert.equal(cardkit, "0.6.0", "cardkit has moved on, so the runners refuse it until their review");
   assert.match(readFileSync(join(__dirname, "..", "cardkit", "README.md"), "utf8"), /runners require the reviewed 0\.2\.0 and refuse 0\.3\.0/);
 });
