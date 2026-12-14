@@ -5,6 +5,14 @@ One entry per component release, newest first, as
 in the reviewed pull request, and the tag follows the merge. A GitHub release lists
 the merged pull requests besides.
 
+## Cashu Card Setup 1.0.1 build 19
+
+This is the first store build that sets up 3.2 cards. It carries what 1.0.0 build 18 carried: it installs the released
+3.2 card file, load file sha256 `c525db93b62b963504c574f9147f4b1a5437c30a436e58b5c495f8247a79f3c9`, approved for the
+app on 2026-12-14 ([D260](DECISIONS.md#d260)), and still reads 2.1, 2.2, 3.0 and 3.1 cards. Nothing else changes from
+build 18. Build 18 was tagged and not released to a store: version 1.0.0 is live on the App Store, which lists
+it as 1.0, and Apple accepts a later build only under a higher version, so Setup moves to version 1.0.1 on iPhone and Android.
+
 ## Cashu Card Setup 1.0.0 build 18
 
 Setup now makes 3.2 cards. It installs the released 3.2 card file, load file sha256
