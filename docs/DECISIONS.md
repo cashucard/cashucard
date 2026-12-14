@@ -9639,10 +9639,10 @@ known. A new mint cannot confirm settlement of another mint's payments.
 [Holder handoff](PROVISIONER-HOLDER-HANDOFF.md#changing-the-mint-on-an-existing-card)
 ## <a id="d244"></a>D244: 3.2: the 3.1 review's applet fixes, four quicker writes, and a profile bit for the field over p
 
-**Proposed (protocol 3.2, 2026-11-25; not released; the final 3.2 file passed the chip run on three cards on 2026-11-26,
-[D258](#d258)).** An outside review of 3.1 (APP-H1, APP-M1 to
-APP-M6) and a speed review of the card's writes. No command, answer or count a 3.1 reader meets changes, but one more
-profile bit and one refusal of data no mint sends; the version moves to 3.2 (`03 02`) so that a reader can tell the
+**Proposed (protocol 3.2, 2026-11-25; the final 3.2 file passed the chip run on three cards on 2026-11-26,
+[D258](#d258)); released on the owner's approval of 2026-12-14, [D260](#d260).** An outside review of 3.1 (APP-H1, APP-M1 to
+APP-M6) and a speed review of the card's writes. A 3.1 reader meets the same commands, but not every answer, count or
+tool: [What a 3.1 reader meets on a 3.2 card](../spec/APDU.md#what-a-31-reader-meets-on-a-32-card) lists them ([D261](#d261)); the version moves to 3.2 (`03 02`) so that a reader can tell the
 fixed cards apart.
 
 1. **A reset draws its keys after the commit that makes the card new (APP-H1).** `RESET_CARD` drew a new card key (where
@@ -10448,3 +10448,46 @@ The J3R180 and the J3R452 (JCOP 4.5, P71D600) both take the `init`: in the chip 
 `GET_INFO` byte 56 was 07 on all three cards (D258). So it matters only on a chip not yet tried. **To fix in the next version
 that changes the applet's bytes:** move the conditional `init` inside the outer `try`, or have `curveEngine` try one
 `curveKA.init(curveKey)` in its own `try` and leave `curveKA` null where it fails; then pad again by D256 and run the chips.
+
+## <a id="d260"></a>D260: 3.2 is released, its load file is approved, and its trades and its hand-over are accepted
+
+**Decided (protocol 3.2, 2026-12-14, the project owner; after a review of pull request 281 at `08ebca1`).**
+
+1. **3.2 ships.** Firmware 3.2.0 is released from the tracked CAP `applet/target/cashu-javacard-3.2.0.cap`, sha256
+   `a94f6acd705b89fa241714eb35406b2531174899a84c199bf78e4abd0493e45b`: the file of the chip run of 2026-11-26 on three
+   cards ([the report](reports/HARDWARE_TEST_REPORT_2026-11-26_3.2-final.md), [D258](#d258)). `firmware-v3.2.0` is tagged
+   after the merge.
+2. **Its load file is approved for the set-up app.** The load file `c525db93b62b963504c574f9147f4b1a5437c30a436e58b5c495f8247a79f3c9`
+   (44,881 bytes) joins `VALIDATED_LOAD_FILE_SHA256S` beside 3.1's ([D74](#d74)).
+3. **The two trades are accepted as they are in 3.2.** The owner accepts [D255](#d255): a piece loaded in the 33-byte form
+   is held to its form alone, so the card no longer refuses a C that is no point. The owner accepts [D258](#d258)'s
+   payment wait: it keeps its count on the quicker signature, so a reader that has the PIN takes a limit's worth sooner
+   than on 3.1. Both were decided by the project lead before; the owner's acceptance is new.
+4. **The hand-over is accepted as it is in 3.2.** A hand-over is two transactions ([D244](#d244)); one that fails or is torn
+   between them leaves the last owner's card with a new c. The reader's duty is in spec/APDU.md, `SET_OWNER` and the
+   reader requirements, item 11.
+
+None of these changes the applet's bytes.
+
+## <a id="d261"></a>D261: The release steps of 3.2
+
+**Decided (protocol 3.2, 2026-12-14; the change that merges pull request 281 with main).** The applet's source and the
+tracked CAP are unchanged: the file that passed the chip run is the file that ships. What the change does:
+
+1. **The set-up app's list** carries 3.2's load file ([D260](#d260) (2)), and `releaseGates.test.ts` holds it there.
+2. **The install guide** (`website/dist/guide.md` and `guide.html`) installs 3.2 from main, on main's new layout, with the
+   tracked CAP's name, hash and answers, and says that the owner approved 3.2.
+3. **The texts that said 3.2 is not released** (`docs/COMPONENT-RELEASES.md`, `docs/HARDWARE_DEPLOYMENT.md`, the
+   README's status, the set-up app's README, [D244](#d244)'s status) say that it is, and `docs/RELEASE-NOTES.md` has its
+   entry.
+4. **D244's opening is corrected.** It said that no command, answer or count a 3.1 reader meets changes. A 3.1 reader
+   meets the same commands, but the project's own 3.1 tools refuse a 3.2 card, and some answers mean something new: the
+   spec's [What a 3.1 reader meets on a 3.2 card](../spec/APDU.md#what-a-31-reader-meets-on-a-32-card) lists them, and
+   its version note no longer says that a minor never changes an answer.
+5. **The spec names what the code does:** `LOAD_CHANGE` refuses an s at or over n; since [D255](#d255) a loader checks
+   the mint's proof and that C is a point before it loads, and a till rejects a piece whose C is no point (reader
+   requirements, item 10); after a hand-over that did not answer `9000` a reader reads c again and checks the group keys
+   before it locks new money to the card (item 11).
+6. **The chip run's commit is stated.** The run of 2026-11-26 was made on commit `70bff21` (branch `card-3.2-waits`),
+   which is not in this repository's history; `2088d33` laid this source out to build the same file. The file that ran is
+   the tracked CAP, by its sha256, and CI's rebuild ties it to this source.
