@@ -23,23 +23,31 @@ test('installation follows the load file this build carries, never a bare switch
   expect(loadFileValidated('')).toBe(false);
 });
 
-test('the released 3.1 load file is validated, with the owner approval of 2026-11-24', () => {
-  // 42,741 bytes, 3.1 with D236's review fixes, released as firmware-v3.1.0. Installed and paid from at a test mint on
-  // three chips on 2026-11-23 with GlobalPlatformPro and tools/cardctl, not this app; two of the runs are counted on the
-  // contributor's logs (D238). The owner approved it for build 16 (ENG-870). The files before it (9ed12359...,
-  // 99a66ba7..., d69742d0...) are on refcheck's PROVEN but were never approved here, and stay off the list.
-  expect(CASHU_LOAD_FILE.size).toBe(42741);
+test('the tracked 3.2 load file is approved, and the released 3.1 file stays approved', () => {
+  // 44,881 bytes, 3.2 (D244 to D259): it passed the chip run on three cards (2026-11-26), and the owner approved it on
+  // 2026-12-14 (D260), so this build installs it. 3.1 (42,741 bytes, D236's
+  // review fixes, released as firmware-v3.1.0) was installed and paid from at a test mint on three chips on 2026-11-23
+  // with GlobalPlatformPro and tools/cardctl, not this app; two of the runs are counted on the contributor's logs
+  // (D238). The owner approved it for build 16 (ENG-870). The files before it (9ed12359..., 99a66ba7...,
+  // d69742d0...) are on refcheck's PROVEN but were never approved here, and stay off the list.
+  expect(CASHU_LOAD_FILE.size).toBe(44881);
   expect(CASHU_LOAD_FILE.sha256).toBe(
-    'b2afa9a8128967df04bff02a6120d942d51eb21ea4b32d13e6c98647d13753da',
+    'c525db93b62b963504c574f9147f4b1a5437c30a436e58b5c495f8247a79f3c9',
   );
   expect(loadFileValidated(CASHU_LOAD_FILE.sha256)).toBe(true);
+  expect(
+    loadFileValidated(
+      'b2afa9a8128967df04bff02a6120d942d51eb21ea4b32d13e6c98647d13753da',
+    ),
+  ).toBe(true);
   expect(VALIDATED_LOAD_FILE_SHA256S).toEqual([
     'fe7d8ac31be1284f8a9a6d031cdee9b4690f8d02e0a9ab1fa3bac645f6bc13ee',
     '28ddfb9d47af16e565f565149a91fddfa7af94ca4bed0ef686e7a6c2fe0285d3',
     'b2afa9a8128967df04bff02a6120d942d51eb21ea4b32d13e6c98647d13753da',
+    'c525db93b62b963504c574f9147f4b1a5437c30a436e58b5c495f8247a79f3c9',
   ]);
-  // installation still wants a maker of its own (D239): with none saved on the phone it stays off
-  // (installGate.test.ts has every case)
+  // so this build may install its load file (D74); and installation still wants a maker of its own (D239): with none
+  // saved on the phone it stays off (installGate.test.ts has every case)
   expect(LOAD_FILE_VALIDATED).toBe(true);
   expect(
     installGate({
