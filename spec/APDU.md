@@ -1401,7 +1401,7 @@ not owed; `6A94` for one whose piece is on the card already (the opening is let
 go); `6A84` with no slot free; `6700` for any length but 194; `6A9F` where the
 opening's key has not been shown to be one of its keyset's keys; `6A80` for a K
 not in the `04` form or not the bound key, a point not on the curve, an s at or over n (since
-3.2, before any arithmetic; no mint sends one), or a proof that does not hold.
+3.2, after the checks of K and C_ and before the proof's arithmetic; no mint sends one), or a proof that does not hold.
 
 The card cannot tell by itself that K is the mint's key. An opening bound to a key
 that is not the mint's stays owed; the holder binds it to the mint's key
@@ -3419,8 +3419,8 @@ A 3.2 card answers the commands of 3.1, but not always as 3.1 did. A reader writ
 | `SET_OWNER`, a hand-over | `6A96` or `6A80`: nothing written | the first of two transactions may have committed: a new c, the history and spent places gone, a new PIN owed | the error no longer means nothing written; the reader re-reads c and checks the group keys before it locks new money to the card ([Reader requirements](#reader-requirements-what-the-cards-answers-do-not-prove), item 11) |
 | `LOAD_PROOF`, 33-byte form | `9000` only for a C that is a point | `9000` for any C of its form ([D255](../docs/DECISIONS.md#d255)) | the reader checks the mint's proof and that C is a point itself (item 10) |
 | `cardctl dump` of 3.1 | every stored C a point | a piece stored with a C that is no point | the 3.1 dump refuses to write the card file; the dump of this tree leaves that piece out and writes the rest |
-| The PIN's wait | at most 17,410 askings | up to 23,553 after 15 or more wrong tries ([D258](../docs/DECISIONS.md#d258)) | a 3.1 reader stops asking before the wait is served |
-| `GET_INFO` P1 = 4 byte 56 | bits 0 and 1 | bit 2 too, the field over p ([D244](../docs/DECISIONS.md#d244)) | a 3.1 reader does not read it |
+| The PIN's wait | at most 17,410 askings | a wait of up to 23,551 askings after 15 or more wrong tries: 22,527 owed and one more at the end of each of 1,024 stretches of 22 ([D258](../docs/DECISIONS.md#d258)); a 3.2 reader bounds it at 23,553, as cardctl's `PIN_WAIT_MOST` does (3.1's bound is its 16,384 + 1,024 + 2) | a 3.1 reader stops asking before the wait is served |
+| `GET_INFO` P1 = 4 byte 56 | bits 0 and 1 | bits 0 and 1, and bit 2 too where the first `SET_CARD` of the set-up life held the field over p to its known answers ([D244](../docs/DECISIONS.md#d244)) | a 3.1 reader does not read bit 2 |
 | `LOAD_CHANGE` | s not checked against n | `6A80` for an s at or over n | no mint sends one |
 
 ---

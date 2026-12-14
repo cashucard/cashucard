@@ -10411,7 +10411,8 @@ askings owed are a short in `pinMarks` (`PM_OWED`): 22,527 fits (under 32,767), 
 No count is sent in `GET_INFO` or kept elsewhere on the card.
 
 **What follows it.** spec/APDU.md says the new counts; cardctl and the cardsim client bound a PIN wait by `PIN_OWED_MOST` +
-its stretches (3.1's bound, 17,410 askings, was short of the longest 3.2 wait, 23,551 askings), and their tests read the bound
+its stretches (3.1's bound, 17,410 askings, was short of the longest 3.2 wait, 23,551 askings: 22,527 owed and 1,024 stretches;
+the 3.2 bound, with 2 more as 3.1's, is 23,553), and their tests read the bound
 against the applet's constants; cardctl's mock card claims, reads and resets at the applet's counts. The claim's, history's
 and reset's bounds of 10, 7 and 17 (3.0's) are more than 3.2's counts and are not changed. spec/vectors/transcript.json and
 secret.json are made again: the PIN's longer waits are more askings in the transcript, and more work before the vectors' own
