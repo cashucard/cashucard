@@ -5,6 +5,21 @@ One entry per component release, newest first, as
 in the reviewed pull request, and the tag follows the merge. A GitHub release lists
 the merged pull requests besides.
 
+## Cashu Card Setup 1.0.0 build 18
+
+Setup now makes 3.2 cards. It installs the released 3.2 card file, load file sha256
+`c525db93b62b963504c574f9147f4b1a5437c30a436e58b5c495f8247a79f3c9`, approved for the app on 2026-12-14
+([D260](DECISIONS.md#d260)). The sign-in screen names the 3.2 card and the first eight characters of its load file's
+hash. Cards made on 3.1 with earlier builds are still read, as are 2.1, 2.2 and 3.0 cards. Build 17 and earlier
+refuse a 3.2 card. Nothing else changes from build 17. The 3.2 file's chip run used desktop tools, and no install of it
+by this app is on record yet.
+
+## cardkit 0.6.0
+
+cardkit reads and installs 3.2 cards. A host that installs cards passes the 3.2 load file to `cashuPlan`, whose plan
+now checks that the card's applet answers `03 02`. A host that only reads cards needs no code change to accept a 3.2
+card. [Migration notes](../tools/cardkit/README.md#060)
+
 ## `firmware-v3.2.0`: Cashu Card protocol 3.2 (approved 2026-12-14)
 
 The project owner approved 3.2 for release on 2026-12-14 ([D260](DECISIONS.md#d260)); the tag follows the merge.

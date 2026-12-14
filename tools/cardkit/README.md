@@ -61,6 +61,21 @@ checks supported exports/private-path rejection, and scans app/ops imports.
 GP tests use fake cards and do not authorize a real reader or phone action.
 See [component releases](../../docs/COMPONENT-RELEASES.md).
 
+## 0.6.0
+
+The kit reads and installs card version 3.2 ([D244](../../docs/DECISIONS.md#d244),
+[D260](../../docs/DECISIONS.md#d260)). `CARD_VERSIONS` gains `[3, 2]`, so
+`supportedCardVersion` accepts a card that answers `03 02`. `CARD_VERSION`, the
+version the tracked CAP installs, is now `[3, 2]`: the plan `cashuPlan` builds
+checks that the installed card applet answers `03 02`. A host that installs
+cards must pass the 3.2 load file, which `make-assets.py` makes from
+`applet/target/cashu-javacard-3.2.0.cap` (load file sha256 `c525db93…`); a plan
+built with the 3.1 load file fails that check. `readChangeOwed` and `notEmpty`
+read a 3.2 card's `GET_INFO` as they read a 3.1 card's. `FakeCard` answers
+`03 02` unless its state sets `version`; tests that need a 3.1 card set
+`version: [3, 1]`. No function's arguments change. A host that only reads cards
+needs no code change.
+
 ## 0.5.0
 
 A provisioner can opt into a single retry of an interrupted installation on a

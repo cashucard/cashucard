@@ -12,9 +12,9 @@ authorities. Do not generate replacement signing keys to make CI pass.
 | Component   | Current manifest identity                                        | New release tag              |
 | ----------- | ---------------------------------------------------------------- | ---------------------------- |
 | Firmware    | `applet/pom.xml`: 3.2.0; tracked CAP `cashu-javacard-3.2.0.cap`, APDU version 3.2 (approved 2026-12-14) | `firmware-v3.2.0` |
-| cardkit     | `tools/cardkit/package.json`: 0.5.0                              | `cardkit-v0.5.0`             |
+| cardkit     | `tools/cardkit/package.json`: 0.6.0                              | `cardkit-v0.6.0`             |
 | Ops-service | `ops/package.json`: 0.2.1                                        | `ops-v0.2.1`                 |
-| Provisioner | `apps/provisioner/package.json`: 1.0.0, build 17                  | `provisioner-v1.0.0-build.17` |
+| Provisioner | `apps/provisioner/package.json`: 1.0.0, build 18                  | `provisioner-v1.0.0-build.18` |
 
 These examples identify source versions. Existing store build numbers remain
 reserved; use a new build number for a new upload. The next mobile release needs
@@ -22,6 +22,13 @@ a new monotonically increasing build in package.json, Android Gradle and iOS
 Info.plist. Historical `v2.1.0` and `provisioner-v1.0.0-beta.1` releases remain
 valid historical records; do not move or retag them. Corrected firmware Maven
 metadata does not alter the CAP.
+
+Provisioner build 18 makes 3.2 cards. It installs the released 3.2 card file (`firmware-v3.2.0`, load file sha256
+`c525db93…`, 44,881 bytes), on the app's list of approved load files since the owner's approval of 2026-12-14 (D260).
+It reads 2.1, 2.2, 3.0, 3.1 and 3.2 cards, so the 3.1 cards earlier builds made are still read; build 17 and earlier
+refuse a 3.2 card. It holds no other change from build 17. The 3.2 file's chip run of 2026-11-26 used desktop tools,
+and no install of it by this app is on record yet. The [cardkit 0.6.0 notes](../tools/cardkit/README.md#060) say what
+changes for a host.
 
 Provisioner build 17 can retry an interrupted install on the original blank J3R180.
 It shows the home-screen label **Cashu Setup** on iPhone and Android. The reset
