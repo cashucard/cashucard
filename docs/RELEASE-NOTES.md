@@ -5,6 +5,25 @@ One entry per component release, newest first, as
 in the reviewed pull request, and the tag follows the merge. A GitHub release lists
 the merged pull requests besides.
 
+## `firmware-v3.2.0`: Cashu Card protocol 3.2 (approved 2026-12-14)
+
+The project owner approved 3.2 for release on 2026-12-14 ([D260](DECISIONS.md#d260)); the tag follows the merge.
+
+The tracked CAP is `applet/target/cashu-javacard-3.2.0.cap`, sha256
+`a94f6acd705b89fa241714eb35406b2531174899a84c199bf78e4abd0493e45b`, its load file sha256
+`c525db93b62b963504c574f9147f4b1a5437c30a436e58b5c495f8247a79f3c9` (44,881 bytes). `SELECT` and `GET_INFO` answer `03 02`. It is
+3.1 with the 3.1 review's applet fixes and four quicker writes ([D244](DECISIONS.md#d244)), a signature about 22% quicker
+and quicker loads and change ([D245](DECISIONS.md#d245) to [D257](DECISIONS.md#d257)), and the wait counts of
+[D258](DECISIONS.md#d258): the PIN's wait and the held taps keep 3.1's seconds, and a payment's wait keeps its count.
+Signatures stay BIP-340 signatures with new nonces ([D257](DECISIONS.md#d257)), so the test vectors were made again.
+
+On 2026-11-26 that exact file passed the whole chip run, installed and paid from at a test mint, on a J3R180 keyed for
+SCP03, a J3R180 keyed for SCP02 and a J3R452 ([the report](reports/HARDWARE_TEST_REPORT_2026-11-26_3.2-final.md)).
+The chip run was made on commit `70bff21` (branch `card-3.2-waits`), which is not in this repository's history: the source here was laid out to build the same file (`2088d33`). The file that ran is the tracked file, CAP sha256 `a94f6acd…`, as the report's table gives, and CI's rebuild of the tracked CAP ties that file to this source.
+
+The set-up app's list of approved load files carries 3.2's load file beside 3.1's. A reader written to 3.1 needs
+changes before it meets a 3.2 card: [What a 3.1 reader meets on a 3.2 card](../spec/APDU.md#what-a-31-reader-meets-on-a-32-card).
+
 ## Cashu Card Setup 1.0.0 build 17
 
 If an installation stops on a supported J3R180, reopen the original batch on the

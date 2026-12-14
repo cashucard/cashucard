@@ -30,7 +30,7 @@ reference, and its `spec/` stops at protocol 2.1 ([D177](docs/DECISIONS.md#d177)
 > 2.0 has a neutral identity ([D19](docs/DECISIONS.md#d19)) and our fixes
 > ([D20](docs/DECISIONS.md#d20) to [D24](docs/DECISIONS.md#d24)).
 
-> ### Status: protocol 3.1 run on a J3R180 keyed for SCP03 at a test mint, not yet with a phone; 3.0 not released; an earlier source, numbered 2.3, run on a J3R180 at a test mint; 2.1 tested with real phones
+> ### Status: protocol 3.2 released on the owner's approval of 2026-12-14, run on two J3R180 cards and a J3R452 at a test mint; protocol 3.1 run on a J3R180 keyed for SCP03 at a test mint, not yet with a phone; 3.0 not released; an earlier source, numbered 2.3, run on a J3R180 at a test mint; 2.1 tested with real phones
 >
 > On 2026-11-13 a J3R180 installed the applet in this
 > tree as it was before [D200](docs/DECISIONS.md#d200), numbered 2.3 then and answering

@@ -97,8 +97,9 @@ of [D245](DECISIONS.md#d245) to [D257](DECISIONS.md#d257) and the wait counts of
 SCP02) and 36813121 (a J3R452). The card's applet was created at the first try four times of four on every one of them,
 and each was then paid from at testnut in both load forms, as the 3.1 file was: a first load of 36, payments taken by the
 mint in swaps, the change loaded back with the mint's DLEQ and spent again, `SPEND_ALL_AGAIN`, a withdrawal of all, the
-books at 0 ([the report](reports/HARDWARE_TEST_REPORT_2026-11-26_3.2-final.md)). It is not released, and not on the set-up app's
-approved list ([D74](DECISIONS.md#d74)): the owner approves a load file there.
+books at 0 ([the report](reports/HARDWARE_TEST_REPORT_2026-11-26_3.2-final.md)). The owner approved it on 2026-12-14
+([D260](DECISIONS.md#d260)): it is released as `firmware-v3.2.0` and its load file is on the set-up app's approved list
+([D74](DECISIONS.md#d74)). The chip run was made on commit `70bff21` (branch `card-3.2-waits`), which is not in this repository's history: the source here was laid out to build the same file (`2088d33`). The file that ran is the tracked file, CAP sha256 `a94f6acd…`, as the report's table gives, and CI's rebuild of the tracked CAP ties that file to this source.
 
 The 3.1 build was **42,741 bytes** by refcheck's measure (245 past a multiple of 256), in 174 blocks of 247 bytes, the
 last 10: the load file inside the CAP tracked then (`applet/target/cashu-javacard-3.1.0.cap`, load file sha256 `b2afa9a8…`),
