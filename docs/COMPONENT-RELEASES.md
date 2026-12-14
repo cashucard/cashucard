@@ -24,8 +24,8 @@ valid historical records; do not move or retag them. Corrected firmware Maven
 metadata does not alter the CAP.
 
 Provisioner 1.0.1 build 19 is the first store build that makes 3.2 cards. It carries what 1.0.0 build 18 carried and
-nothing else. Build 18 (`provisioner-v1.0.0-build.18`) was tagged and not released to a store: version 1.0 is live on
-the App Store, and Apple accepts a later build only under a higher version, so the version moves to 1.0.1 in
+nothing else. Build 18 (`provisioner-v1.0.0-build.18`) was tagged and not released to a store: version 1.0.0 is live on
+the App Store, which lists it as 1.0, and Apple accepts a later build only under a higher version, so the version moves to 1.0.1 in
 package.json, Android Gradle (`versionName`) and iOS Info.plist (`CFBundleShortVersionString`), and the build to 19.
 
 Provisioner build 18 makes 3.2 cards. It installs the released 3.2 card file (`firmware-v3.2.0`, load file sha256
