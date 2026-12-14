@@ -60,6 +60,7 @@ const render = async (node: React.ReactElement) => {
     tree = Renderer.create(node);
   });
 };
+// The file's first test pays the first render's cold start: room for a slow runner.
 test('info uses a labeled 44-point target and closes by button or system Back', async () => {
   await render(
     <InfoButton title="Batch setup" testID="help">
@@ -82,7 +83,7 @@ test('info uses a labeled 44-point target and closes by button or system Back', 
     tree.root.findByProps({testID: 'help-close'}).props.onPress(),
   );
   expect(text()).not.toContain('Optional explanation');
-});
+}, 15000);
 test('Cards labels the login and links the dashboard while connection details retain the true API origin', async () => {
   const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
   await render(

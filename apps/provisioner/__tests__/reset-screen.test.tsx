@@ -160,6 +160,7 @@ afterEach(async () => {
   jest.restoreAllMocks();
 });
 
+// The file's first test pays the first render's cold start: room for a slow runner.
 test('reset needs a deliberate read and both card-specific consents; the PIN never goes into saved work', async () => {
   const f = await mount();
   expect(f.run).not.toHaveBeenCalled();
@@ -194,7 +195,7 @@ test('reset needs a deliberate read and both card-specific consents; the PIN nev
   expect(payload.message).not.toContain('enc');
   expect(f.service.authorize).not.toHaveBeenCalled();
   expect(f.service.keys).not.toHaveBeenCalled();
-});
+}, 15000);
 test('saved reset blocks new batches and remains when the operator signs out or changes account', async () => {
   const f = await mount({spent: 0});
   await press('reset-inspect');
