@@ -27,6 +27,11 @@ export const VALIDATED_LOAD_FILE_SHA256S: readonly string[] = [
   // keyed for SCP02 and a J3R452 keyed for SCP03 (docs/reports/HARDWARE_TEST_REPORT_2026-11-24_setup-build-16.md).
   // Not shown: a J3R180 keyed for SCP03, and an install by the released files.
   'b2afa9a8128967df04bff02a6120d942d51eb21ea4b32d13e6c98647d13753da',
+  // 3.2, 44,881 bytes, released as firmware-v3.2.0 (CAP sha256 a94f6acd...): approved by the owner on 2026-12-14.
+  // On 2026-11-26 that exact file (by sha256) passed the whole chip run, installed and paid from at a test mint, on
+  // card 57723320 (a J3R180 keyed for SCP03), 09344120 (a J3R180 keyed for SCP02) and 36813121 (a J3R452), per
+  // docs/reports/HARDWARE_TEST_REPORT_2026-11-26_3.2-final.md, with desktop tools, not this app.
+  'c525db93b62b963504c574f9147f4b1a5437c30a436e58b5c495f8247a79f3c9',
 ];
 
 /** Whether `sha256` (hex, either case) is on VALIDATED_LOAD_FILE_SHA256S. */
